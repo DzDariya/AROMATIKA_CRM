@@ -1,0 +1,19 @@
+{
+  "name": "aromatika-crm",
+  "version": "0.1.0",
+  "private": true,
+  "description": "CRM и система оперативного учёта кофейни АРОМАТИКА",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test tests/",
+    "backup": "node scripts/backup.js",
+    "restore": "node scripts/restore.js"
+  },
+  "engines": {
+    "node": ">=22.5"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}

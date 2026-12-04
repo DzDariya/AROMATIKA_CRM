@@ -1,0 +1,299 @@
+/* ============================================================================
+   Каркас приложения: шапка, навигация, уведомления, главная область,
+   экран входа.
+   ========================================================================== */
+
+/* ---------- Связь с сервером ---------- */
+.connection-banner {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--danger);
+  color: #fff;
+  text-align: center;
+  padding: 9px 16px;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- Шапка ---------- */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-height: var(--header-height);
+  padding: 0 18px;
+  background: var(--header-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+
+/* ---------- Живой логотип ----------
+   Знак — три оттенённые копии мраморной эмблемы, наложенные слоями:
+   нижний слой бежевый (сам элемент), средний — пудрово-розовый (::before),
+   верхний — фисташковый (::after). Смена цвета — плавный кроссфейд слоёв
+   без мигания; текстура и пропорции исходной эмблемы сохраняются.
+   Надпись «АРОМАТИКА» меняет цвет тем же таймингом (общий keyframes
+   aura-mark) — знак и текст синхронны. */
+@keyframes aura-mark {
+  0%, 8% { color: var(--aura-beige); }
+  16.6%, 25% { color: var(--aura-blush); }
+  33.3%, 41.6% { color: var(--aura-sage); }
+  50%, 58% { color: var(--aura-beige); }
+  66.6%, 75% { color: var(--aura-blush); }
+  83.3%, 91.6% { color: var(--aura-sage); }
+  100% { color: var(--aura-beige); }
+}
+
+/* Пудровый слой: проявляется поверх бежевого к 16.6% и гаснет под
+   фисташковым к 50% (гаснет заранее — под верхним слоем его не видно). */
+@keyframes aura-layer-blush {
+  0%, 8% { opacity: 0; }
+  16.6%, 37% { opacity: 1; }
+  41.6%, 58% { opacity: 0; }
+  66.6%, 87% { opacity: 1; }
+  91.6%, 100% { opacity: 0; }
+}
+
+/* Фисташковый слой: проявляется поверх пудрового к 33.3% и гаснет,
+   открывая бежевый, к 50% (и цикл повторяется). */
+@keyframes aura-layer-sage {
+  0%, 25% { opacity: 0; }
+  33.3%, 41.6% { opacity: 1; }
+  50%, 75% { opacity: 0; }
+  83.3%, 91.6% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.header-brand { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+.brand-logo,
+.auth-mark {
+  position: relative;
+  background: url("../img/logo-mark-beige.png") center / contain no-repeat;
+}
+.brand-logo::before, .brand-logo::after,
+.auth-mark::before, .auth-mark::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+.brand-logo::before, .auth-mark::before {
+  background-image: url("../img/logo-mark-blush.png");
+  animation: aura-layer-blush 24s ease-in-out infinite;
+}
+.brand-logo::after, .auth-mark::after {
+  background-image: url("../img/logo-mark-sage.png");
+  animation: aura-layer-sage 24s ease-in-out infinite;
+}
+.brand-logo {
+  width: 44px;
+  height: 44px;
+  flex: none;
+}
+.brand-name {
+  font-family: var(--font-display);
+  font-size: 23px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  line-height: 1;
+  color: var(--aura-beige);
+  animation: aura-mark 24s ease-in-out infinite;
+}
+.brand-sub {
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.app-nav { display: flex; gap: 4px; flex: 1; overflow-x: auto; scrollbar-width: thin; }
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 8px 15px;
+  border-radius: var(--radius);
+  text-decoration: none;
+  color: var(--text-soft);
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  transition: background 0.25s var(--ease), color 0.25s var(--ease);
+}
+.nav-link:hover { background: var(--primary-soft); color: var(--primary); }
+.nav-link.active {
+  background: var(--text);
+  color: var(--on-primary);
+  border-color: var(--text);
+}
+
+.header-right { display: flex; align-items: center; gap: 10px; position: relative; }
+.current-user { color: var(--text-soft); font-size: 14px; font-weight: 600; white-space: nowrap; }
+
+.icon-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-size: 19px;
+  line-height: 1;
+  transition: background 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+.icon-btn:hover { background: var(--primary-soft); border-color: var(--border-strong); }
+.badge-count {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  background: var(--danger);
+  color: #fff;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 6px;
+  min-width: 18px;
+  text-align: center;
+  border: 2px solid var(--bg);
+}
+
+/* ---------- Панель уведомлений ---------- */
+.notif-panel {
+  position: absolute;
+  top: 52px;
+  right: 0;
+  width: 350px;
+  max-height: 440px;
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-raised);
+  z-index: 60;
+  padding: 8px;
+}
+.notif-item {
+  padding: 11px 12px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.2s var(--ease);
+}
+.notif-item:last-child { border-bottom: none; }
+.notif-item:hover { background: var(--primary-soft); }
+.notif-item.unread { background: var(--warn-soft); }
+.notif-item .notif-title { font-weight: 700; font-size: 14px; }
+.notif-item .notif-body { font-size: 13px; color: var(--text-soft); }
+.notif-item .notif-time { font-size: 12px; color: var(--text-muted); }
+.notif-empty { padding: 18px; text-align: center; color: var(--text-muted); }
+
+/* ---------- Основная область ---------- */
+.app-main { padding: 18px; max-width: 1440px; margin: 0 auto; outline: none; }
+.app-main:focus { outline: none; }
+
+/* ---------- Экран входа ----------
+   Фон живёт в псевдослоях с position: fixed inset: 0 — растянут на весь
+   видимый экран и не обрезается рамкой колонки .app-main (max-width). */
+.auth-screen {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+/* Непрозрачная фирменная текстура — перекрывает вуаль рабочего поля,
+   поэтому на входе фон звучит ярче. */
+.auth-screen::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background: url("../img/login-bg.png") center / cover no-repeat;
+}
+/* Вуаль + цветовые слои над текстурой, с медленным дыханием. */
+.auth-screen::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(46vw 44vh at 14% 16%, rgba(217, 174, 180, 0.4) 0%, rgba(217, 174, 180, 0) 60%),
+    radial-gradient(48vw 46vh at 86% 84%, rgba(169, 181, 133, 0.34) 0%, rgba(169, 181, 133, 0) 60%),
+    linear-gradient(180deg, rgba(247, 244, 239, 0.55) 0%, rgba(247, 244, 239, 0.7) 55%, rgba(247, 244, 239, 0.6) 100%);
+  animation: aura-drift 72s ease-in-out infinite alternate;
+}
+.auth-card {
+  width: 430px;
+  max-width: 100%;
+  background: var(--surface-soft);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-raised);
+  padding: 34px 32px 28px;
+}
+.auth-brand { text-align: center; margin-bottom: 22px; }
+.auth-mark {
+  display: block;
+  width: 104px;
+  height: 104px;
+  margin: 0 auto 14px;
+}
+.auth-brand .brand-name {
+  display: block;
+  font-size: 30px;
+  letter-spacing: 0.2em;
+  margin-bottom: 4px;
+}
+.auth-brand .brand-sub {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 0.24em;
+}
+.auth-brand::after {
+  content: "«Вкус начинается с цвета»";
+  display: block;
+  margin-top: 10px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 18px;
+  color: var(--primary);
+}
+.auth-card .field input { min-height: 50px; font-size: 16px; }
+.auth-card .btn { min-height: 50px; font-size: 16px; }
+
+/* ---------- Адаптивность каркаса ---------- */
+@media (max-width: 1100px) {
+  .app-header { gap: 12px; }
+  .current-user { display: none; }
+}
+
+@media (max-width: 760px) {
+  .app-header { flex-wrap: wrap; min-height: auto; padding: 8px 12px; gap: 8px; }
+  .app-nav { order: 3; width: 100%; }
+  .app-main { padding: 12px; }
+  .notif-panel { width: min(350px, calc(100vw - 24px)); }
+  .page-title { font-size: 25px; }
+}

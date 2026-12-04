@@ -1,0 +1,109 @@
+/* ============================================================================
+   База: сброс, типографика, служебные классы.
+   ========================================================================== */
+
+* { box-sizing: border-box; }
+
+html {
+  background: var(--bg);
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  position: relative;
+  min-height: 100vh;
+  background: transparent;
+}
+
+/* ---------- Воздушная цветовая среда ----------
+   Единый фоновый стек на весь видимый экран (fixed, не зависит от рамок
+   контейнеров — колонка .app-main с max-width его не обрезает):
+   снизу вверх: фирменная мраморная текстура → вуаль (рабочее пространство
+   видит её приглушённой) → слои бежевого/пудрово-розового/фисташкового
+   с медленным дыханием → деликатное зерно.
+   Экран входа перекрывает вуаль собственным непрозрачным слоем текстуры
+   (см. .auth-screen::before) и потому звучит ярче — но та же мысль. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E"),
+    radial-gradient(46vw 42vh at 12% 8%, rgba(217, 174, 180, 0.34) 0%, rgba(217, 174, 180, 0) 62%),
+    radial-gradient(52vw 46vh at 88% 18%, rgba(169, 181, 133, 0.26) 0%, rgba(169, 181, 133, 0) 60%),
+    radial-gradient(60vw 52vh at 78% 92%, rgba(201, 179, 147, 0.34) 0%, rgba(201, 179, 147, 0) 64%),
+    radial-gradient(44vw 40vh at 8% 88%, rgba(217, 174, 180, 0.2) 0%, rgba(217, 174, 180, 0) 58%),
+    radial-gradient(70vw 60vh at 50% 50%, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0) 70%),
+    linear-gradient(rgba(247, 244, 239, 0.83), rgba(247, 244, 239, 0.83)),
+    url("../img/login-bg.png") center / cover no-repeat;
+  animation: aura-drift 72s ease-in-out infinite alternate;
+}
+
+@keyframes aura-drift {
+  0% { transform: translate3d(-1.5%, -1%, 0) scale(1); }
+  50% { transform: translate3d(1.5%, 1.2%, 0) scale(1.04); }
+  100% { transform: translate3d(-0.5%, 1.6%, 0) scale(1.02); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::after, .auth-screen::after { animation: none; }
+}
+
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+}
+
+img { max-width: 100%; }
+
+a { color: var(--primary); }
+
+::selection { background: var(--primary-soft); }
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.hidden { display: none !important; }
+
+/* ---------- Служебные классы ---------- */
+.muted { color: var(--text-muted); }
+.small { font-size: 13px; }
+.mt-8 { margin-top: 8px; }
+.mt-12 { margin-top: 12px; }
+.mb-8 { margin-bottom: 8px; }
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.spread { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.right { text-align: right; }
+.bold { font-weight: 700; }
+
+/* Заголовки разделов — фирменный акцидентный шрифт */
+.page-title {
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  margin: 0 0 12px;
+}
+.page-subtitle { color: var(--text-muted); margin: -6px 0 14px; }
+
+.empty-state {
+  text-align: center;
+  color: var(--text-muted);
+  padding: 40px 20px;
+  background: var(--surface);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius);
+}
