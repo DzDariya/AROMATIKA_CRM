@@ -24,6 +24,11 @@ async function userModal(existing) {
     label: 'Роль',
     type: 'select',
     value: existing ? existing.role : 'barista',
+    options: [
+      { value: 'admin', label: ROLE_LABELS.admin || 'Администратор' },
+      { value: 'waiter', label: ROLE_LABELS.waiter || 'Официант' },
+      { value: 'barista', label: ROLE_LABELS.barista || 'Бариста' },
+    ],
   });
   fields.push({
     name: 'password',
