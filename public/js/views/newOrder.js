@@ -384,6 +384,7 @@ export async function refresh(container, params) {
   const savedNote = note;
   const savedFormat = serviceFormat;
   const savedEdit = loadedEditId;
+  clear(container);
   await render(container, params);
   // Если render перестроил форму неизбежно (например, после входа),
   // возвращаем введённые данные пользователя.

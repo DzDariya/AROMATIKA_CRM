@@ -358,6 +358,7 @@ function renderAddons(root, catalog, redraw) {
 export async function refresh(container) {
   invalidate('catalog');
   const scroll = window.scrollY;
+  clear(container);
   await render(container);
   window.scrollTo(0, scroll);
 }

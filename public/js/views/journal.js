@@ -83,6 +83,7 @@ async function draw(root) {
 
 export async function refresh(container) {
   const scroll = window.scrollY;
+  clear(container);
   await render(container);
   window.scrollTo(0, scroll);
 }
