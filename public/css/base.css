@@ -20,9 +20,17 @@ html, body {
 
 body {
   position: relative;
-  min-height: 100vh;
+  /* Высота экрана: в Telegram Mini App её задаёт --app-height
+     (WebView меняет viewport), вне Telegram — обычная 100vh. */
+  min-height: var(--app-height, 100vh);
   background: transparent;
 }
+
+/* ---------- Режим Telegram Mini App ----------
+   Вертикальный свайп вниз при прокрутке не «уезжает» страницу,
+   прокрутка по инерции гладкая на сенсорных экранах. */
+html.tg-mini-app { overscroll-behavior-y: contain; }
+html.tg-mini-app body { -webkit-overflow-scrolling: touch; }
 
 /* ---------- Воздушная цветовая среда ----------
    Единый фоновый стек на весь видимый экран (fixed, не зависит от рамок

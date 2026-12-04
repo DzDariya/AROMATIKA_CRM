@@ -159,7 +159,7 @@ export async function render(container) {
       );
     }
     table.appendChild(tbody);
-    root.appendChild(table);
+    root.appendChild(h('div', { class: 'table-wrap' }, table));
 
     root.appendChild(
       h('p', {

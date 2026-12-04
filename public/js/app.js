@@ -4,6 +4,7 @@
  */
 
 import { api, setCsrf } from './api.js';
+import { initTelegram } from './telegram.js';
 import { startSse, stopSse } from './sse.js';
 import { getState, setState, invalidate } from './store.js';
 import { h, clear, toast, navigate, fmtDateTime } from './ui.js';
@@ -59,6 +60,10 @@ let mainActive = false;
 /* ---------- Режимы приложения ---------- */
 
 async function boot() {
+  // Внутри Telegram подключаем Mini App-интеграцию (высота экрана,
+  // полноэкранное открытие, защита от случайного закрытия).
+  initTelegram();
+
   try {
     const setup = await api.get('/api/setup/status');
     if (setup.needsSetup) {

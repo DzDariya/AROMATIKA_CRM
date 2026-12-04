@@ -154,7 +154,7 @@ async function draw(root) {
       );
     }
     table.appendChild(body);
-    opsCard.appendChild(table);
+    opsCard.appendChild(h('div', { class: 'table-wrap' }, table));
   }
   root.appendChild(opsCard);
 }

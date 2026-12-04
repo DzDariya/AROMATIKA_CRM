@@ -205,7 +205,14 @@
 .notif-empty { padding: 18px; text-align: center; color: var(--text-muted); }
 
 /* ---------- Основная область ---------- */
-.app-main { padding: 18px; max-width: 1440px; margin: 0 auto; outline: none; }
+.app-main {
+  padding: 18px;
+  /* Нижний отступ под «домашнюю полосу» на телефоне (вылет в Telegram). */
+  padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  max-width: 1440px;
+  margin: 0 auto;
+  outline: none;
+}
 .app-main:focus { outline: none; }
 
 /* ---------- Экран входа ----------
@@ -214,11 +221,13 @@
 .auth-screen {
   position: relative;
   isolation: isolate;
-  min-height: 100vh;
+  min-height: var(--app-height, 100vh);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 24px;
+  padding: calc(24px + env(safe-area-inset-top, 0px))
+           24px
+           calc(24px + env(safe-area-inset-bottom, 0px));
 }
 /* Непрозрачная фирменная текстура — перекрывает вуаль рабочего поля,
    поэтому на входе фон звучит ярче. */
@@ -296,4 +305,20 @@
   .app-main { padding: 12px; }
   .notif-panel { width: min(350px, calc(100vw - 24px)); }
   .page-title { font-size: 25px; }
+}
+
+/* Телефон (в том числе Telegram Mini App). */
+@media (max-width: 480px) {
+  .app-header { padding: 6px 10px; gap: 6px; }
+  .brand-name { font-size: 20px; letter-spacing: 0.14em; }
+  .brand-sub { display: none; }
+  .app-main {
+    padding: 10px;
+    padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  }
+  .notif-panel { width: calc(100vw - 20px); right: 10px; }
+  .auth-card { padding: 26px 18px 22px; }
+  .auth-mark { width: 84px; height: 84px; }
+  .auth-brand .brand-name { font-size: 25px; }
+  .page-title { font-size: 22px; }
 }

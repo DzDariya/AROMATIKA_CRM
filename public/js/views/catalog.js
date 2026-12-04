@@ -231,7 +231,7 @@ function renderProducts(root, catalog, redraw) {
       );
     }
     table.appendChild(tbody);
-    card.appendChild(table);
+    card.appendChild(h('div', { class: 'table-wrap' }, table));
 
     card.appendChild(
       h(

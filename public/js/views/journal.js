@@ -78,7 +78,7 @@ async function draw(root) {
     );
   }
   table.appendChild(tbody);
-  root.appendChild(table);
+  root.appendChild(h('div', { class: 'table-wrap' }, table));
 }
 
 export async function refresh(container) {

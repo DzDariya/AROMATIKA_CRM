@@ -98,7 +98,7 @@ async function draw(root) {
     );
   }
   recentTable.appendChild(recentBody);
-  recentCard.appendChild(recentTable);
+  recentCard.appendChild(h('div', { class: 'table-wrap' }, recentTable));
 
   root.appendChild(h('div', { class: 'grid-2 mt-12' }, loadCard, recentCard));
 

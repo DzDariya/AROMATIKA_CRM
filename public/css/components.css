@@ -104,6 +104,11 @@
 .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+/* Телефон: финансовые и операционные показатели в две колонки,
+   чтобы экран не превращался в бесконечный одноколоночный список. */
+@media (max-width: 560px) {
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+}
 
 /* ---------- Статусы (плашки с точкой) ---------- */
 .status {
@@ -193,7 +198,7 @@
 .chip.active { background: var(--text); color: var(--on-primary); border-color: var(--text); }
 
 /* ---------- Таблицы ---------- */
-.table-wrap { overflow-x: auto; }
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 table.data {
   width: 100%;
   border-collapse: collapse;

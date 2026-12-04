@@ -211,7 +211,7 @@ export async function render(container, params) {
       );
     }
     table.appendChild(body);
-    refundsCard.appendChild(table);
+    refundsCard.appendChild(h('div', { class: 'table-wrap' }, table));
     container.appendChild(refundsCard);
   }
 
