@@ -427,6 +427,29 @@ function bindGlobal() {
     panel.classList.toggle('hidden', !willOpen);
   });
 
+  /* Меню разделов (кнопка ☰ в шапке): на узких экранах вкладки
+     прячутся в раскрывающийся список. */
+  const menuBtn = document.getElementById('menu-btn');
+  const headerEl = document.getElementById('app-header');
+  function closeMenu() {
+    headerEl.classList.remove('nav-open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+  }
+  menuBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const open = headerEl.classList.toggle('nav-open');
+    menuBtn.setAttribute('aria-expanded', String(open));
+  });
+  document.getElementById('app-nav').addEventListener('click', (e) => {
+    if (e.target.closest('.nav-link')) closeMenu();
+  });
+  document.addEventListener('click', (e) => {
+    if (!headerEl.contains(e.target)) closeMenu();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeMenu();
+  });
+
   document.addEventListener('click', (e) => {
     const panel = document.getElementById('notif-panel');
     if (
