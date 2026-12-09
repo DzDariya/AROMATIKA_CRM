@@ -72,6 +72,37 @@ export function renderLogin(container, { onSuccess, onNeedSetup }) {
       }
     })
     .catch(() => {});
+
+  // Публичное демо: подсказка с гостевыми доступами под формой входа.
+  // В рабочей кофейне эндпоинт отвечает { enabled: false } и ничего не показывает.
+  api
+    .get('/api/demo')
+    .then((d) => {
+      if (!d || !d.enabled) return;
+      const hint = h(
+        'div',
+        { class: 'demo-hint' },
+        h('div', { class: 'demo-hint-title', text: 'Демо-режим' }),
+        h(
+          'p',
+          { class: 'demo-hint-creds' },
+          `Логин: ${d.login} · Пароль: ${d.password}`
+        ),
+        h('p', { class: 'field-hint', text: d.hint || '' }),
+        h('button', {
+          type: 'button',
+          class: 'btn btn-block mt-12',
+          text: 'Войти как гость',
+          onClick: () => {
+            loginInput.value = d.login;
+            passwordInput.value = d.password;
+            form.requestSubmit();
+          },
+        })
+      );
+      form.insertBefore(hint, form.lastChild);
+    })
+    .catch(() => {});
 }
 
 export function renderSetup(container, { onSuccess, onDone }) {

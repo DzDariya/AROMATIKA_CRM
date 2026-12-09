@@ -51,6 +51,16 @@ const config = {
     : path.join(ROOT, 'data', 'aromatika.db'),
   sessionTtlHours: intFromEnv('SESSION_TTL_HOURS', 72),
   isTest: process.env.NODE_ENV === 'test',
+
+  /**
+   * Демо-режим публичной версии (DEMO_MODE=true).
+   * При старте создаются учебные сотрудники и заполненные заказы,
+   * а экран входа показывает гостевые доступы. Данные учебные:
+   * реальная кофейня демо-режим не включает.
+   */
+  demoMode: process.env.DEMO_MODE === 'true',
+  demoLogin: process.env.DEMO_LOGIN || 'demo',
+  demoPassword: process.env.DEMO_PASSWORD || 'demo1234',
 };
 
 module.exports = config;

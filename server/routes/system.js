@@ -6,6 +6,7 @@
  */
 
 const express = require('express');
+const config = require('../config');
 const { forbidden, badRequest, tooManyRequests } = require('../lib/http');
 const { asObject, requireString } = require('../lib/validate');
 const { hashPassword } = require('../lib/security');
@@ -71,6 +72,24 @@ function createSystemRouter(db) {
 
   router.get('/health', (req, res) => {
     res.json({ ok: true, time: new Date().toISOString() });
+  });
+
+  /**
+   * Доступы публичного демо. Отдаются только при DEMO_MODE=true —
+   * в рабочей кофейне маршрут всегда отвечает { enabled: false }
+   * и никаких данных не раскрывает.
+   */
+  router.get('/demo', (req, res) => {
+    if (!config.demoMode) {
+      res.json({ enabled: false });
+      return;
+    }
+    res.json({
+      enabled: true,
+      login: config.demoLogin,
+      password: config.demoPassword,
+      hint: 'Учебные данные: заказы, сотрудники и суммы вымышлены и сбрасываются при каждом деплое.',
+    });
   });
 
   return router;

@@ -12,6 +12,7 @@ const logger = require('./lib/logger');
 const { openDatabase } = require('./db/connection');
 const { migrate } = require('./db/migrate');
 const { seedCatalog } = require('./db/seed');
+const { seedDemo } = require('./demo/seed');
 const { createApp } = require('./app');
 
 function main() {
@@ -44,6 +45,18 @@ function main() {
     logger.info(`CRM запущена. Рабочие места подключаются по адресу: ${where}`);
     if (db.get('SELECT COUNT(*) AS c FROM users').c === 0) {
       logger.info('Сотрудников нет — откройте адрес выше для первоначальной настройки.');
+    }
+
+    // Публичное демо: свежая база заполняется учебными данными,
+    // чтобы показ не открывался пустым. Ошибки не мешают запуску.
+    if (config.demoMode) {
+      seedDemo({
+        baseUrl: `http://127.0.0.1:${config.port}`,
+        login: config.demoLogin,
+        password: config.demoPassword,
+      }).catch((err) => {
+        logger.error('Не удалось создать демо-данные', { message: err.message });
+      });
     }
   });
 
